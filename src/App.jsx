@@ -3,7 +3,7 @@ import {
   ArrowDown, ArrowLeft, ArrowRight, Bell, Bike, Check, CheckCircle2, ChevronDown,
   ChevronRight, Clock3, Coffee, Gift, GraduationCap, Heart, Home, Info, MapPin,
   Menu, Minus, PackageCheck, Plus, Search, ShieldCheck, ShoppingBag, Sparkles,
-  Star, TicketCheck, Truck, Users, Utensils, Wallet, X, Zap
+  Star, TicketCheck, Truck, Users, Utensils, Volume2, VolumeX, Wallet, X, Zap
 } from 'lucide-react'
 
 const foodImages = {
@@ -90,7 +90,8 @@ function BottomNav({ active, onNavigate }) {
   </nav>
 }
 
-function DemoPanel({ open, onToggle, onAdd, onReset, onCutoff, onExpire, onAdvance, canAdvance, canCutoff, isActive }) {
+function DemoPanel({ open, onToggle, onAdd, onReset, onCutoff, onExpire, onAdvance, canAdvance, canCutoff, isActive, soundEnabled, onToggleSound }) {
+  const [showScript, setShowScript] = useState(false)
   return <div className={`demo-panel ${open ? 'demo-panel-open' : ''}`}>
     <button className="demo-toggle" onClick={onToggle}><span className="demo-dot" />Demo Mode <ChevronDown size={15} className={open ? 'rotate-icon' : ''} /></button>
     {open && <div className="demo-content">
@@ -104,6 +105,16 @@ function DemoPanel({ open, onToggle, onAdd, onReset, onCutoff, onExpire, onAdvan
         {canCutoff ? <button onClick={onCutoff}><Clock3 size={14} />Simulate cutoff</button> : <button onClick={onExpire}><Clock3 size={14} />Expire 15 min</button>}
         {canAdvance && <button onClick={onAdvance}><ArrowRight size={14} />Next tracking step</button>}
       </div>}
+      <button className="demo-script-toggle" onClick={() => setShowScript(!showScript)}><Sparkles size={13} /> {showScript ? 'Hide pitch script' : 'Show pitch script'} <ChevronDown size={13} /></button>
+      {showScript && <ol className="demo-script">
+        <li><b>1.</b> Open Home and add two dishes.</li>
+        <li><b>2.</b> Join the queue at 7 students.</li>
+        <li><b>3.</b> Use +3 to activate the slot.</li>
+        <li><b>4.</b> Use +10 to lower the fee.</li>
+        <li><b>5.</b> Confirm, pay and advance tracking.</li>
+        <li><b>6.</b> Enter OTP 4826 to verify pickup.</li>
+      </ol>}
+      <button className="demo-sound-toggle" onClick={onToggleSound}>{soundEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />} {soundEnabled ? 'Presentation sounds on' : 'Presentation sounds off'}</button>
       <button className="demo-reset" onClick={onReset}>Reset demo</button>
     </div>}
   </div>
@@ -350,11 +361,12 @@ function OrdersScreen({ order, orderStatus, onOpenOrder, onExplore }) {
   </main>
 }
 
-function ProfileScreen({ onReset, onExplore }) {
+function ProfileScreen({ onReset, onExplore, analytics }) {
   return <main className="page secondary-page profile-page">
     <div className="secondary-heading"><span className="section-kicker">YOUR CAMPUS, YOUR CRAVINGS</span><h1>Profile</h1><p>A little home base for your Campus Pool demo.</p></div>
     <section className="profile-card"><span className="profile-avatar-large">A</span><div><span className="section-kicker">CAMPUS POOL EXPLORER</span><h2>Aarav Mehta</h2><p><GraduationCap size={15} /> Your Campus · Hostel Zone</p></div><span className="demo-profile-pill"><span className="live-dot" /> DEMO PROFILE</span></section>
     <div className="profile-options"><button onClick={onExplore}><span><Utensils size={18} /></span><div><b>Explore Campus Pool</b><small>See tonight's city menu</small></div><ChevronRight size={18} /></button><button onClick={onReset}><span><Zap size={18} /></span><div><b>Reset demo experience</b><small>Start fresh from the home screen</small></div><ChevronRight size={18} /></button></div>
+    <section className="analytics-card"><div><span className="section-kicker">LOCAL DEMO INSIGHTS</span><h3>Your Campus Pool pulse</h3></div><div className="analytics-grid"><span><b>{analytics.queueJoins}</b><small>Queue joins</small></span><span><b>{analytics.confirmations}</b><small>Confirmations</small></span><span><b>{analytics.pickups}</b><small>Pickups</small></span></div></section>
     <div className="profile-about"><Sparkles size={18} /><div><b>Swiggy Campus Pool</b><p>A proposed way to bring city food closer to campuses — together.</p></div></div>
   </main>
 }
@@ -364,8 +376,28 @@ function NotificationToast({ show, onClose }) {
   return <div className="toast"><span className="toast-icon"><Bell size={16} /></span><div><b>You're all caught up!</b><small>Campus Pool updates will show up here.</small></div><button onClick={onClose}><X size={15} /></button></div>
 }
 
+function IntroOverlay({ onClose }) {
+  return <div className="intro-overlay" role="dialog" aria-label="Campus Pool introduction">
+    <div className="intro-card">
+      <div className="intro-logo"><Logo /></div>
+      <span className="intro-kicker">A HACKATHON PRESENTATION PROTOTYPE</span>
+      <h1>City food. <span>Campus together.</span></h1>
+      <p>Meet Campus Pool — one shared trip, one lower delivery fee.</p>
+      <button className="button button-orange" onClick={onClose}>Start the demo <ArrowRight size={16} /></button>
+    </div>
+  </div>
+}
+
+function CelebrationConfetti() {
+  const pieces = Array.from({ length: 18 }, (_, index) => index)
+  return <div className="celebration-confetti" aria-hidden="true">{pieces.map((piece) => <i key={piece} style={{ '--x': `${8 + (piece * 5.1) % 92}%`, '--delay': `${(piece % 6) * 0.08}s`, '--rotation': `${piece * 37}deg` }} />)}</div>
+}
+
 export default function App() {
   const [screen, setScreen] = useState('home')
+  const [showIntro, setShowIntro] = useState(true)
+  const [soundEnabled, setSoundEnabled] = useState(false)
+  const [analytics, setAnalytics] = useState({ queueJoins: 0, confirmations: 0, pickups: 0 })
   const [cart, setCart] = useState({})
   const [queueCount, setQueueCount] = useState(7)
   const [joined, setJoined] = useState(false)
@@ -397,6 +429,25 @@ export default function App() {
     }
   }, [screen, secondsLeft])
 
+  const playTone = (frequency = 660) => {
+    if (!soundEnabled) return
+    try {
+      const context = new (window.AudioContext || window.webkitAudioContext)()
+      const oscillator = context.createOscillator()
+      const gain = context.createGain()
+      oscillator.type = 'sine'
+      oscillator.frequency.value = frequency
+      gain.gain.setValueAtTime(0.035, context.currentTime)
+      gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.16)
+      oscillator.connect(gain)
+      gain.connect(context.destination)
+      oscillator.start()
+      oscillator.stop(context.currentTime + 0.16)
+    } catch {
+      setSoundEnabled(false)
+    }
+  }
+
   const navigate = (target) => {
     if (target === 'pool') {
       if (screen === 'queue' || screen === 'activated' || screen === 'tracking' || screen === 'pickup' || screen === 'verified') return setScreen(screen)
@@ -406,16 +457,18 @@ export default function App() {
   }
   const explore = (search = '') => { setFilterSearch(search); setScreen('menu') }
   const changeQty = (id, qty) => setCart((current) => ({ ...current, [id]: Math.max(0, qty) }))
-  const joinQueue = () => { setJoined(true); setScreen(queueCount >= 10 ? 'activated' : 'queue') }
+  const joinQueue = () => { setJoined(true); setAnalytics((value) => ({ ...value, queueJoins: value.queueJoins + 1 })); playTone(520); setScreen(queueCount >= 10 ? 'activated' : 'queue') }
   const addStudents = (amount) => {
     const next = Math.min(100, queueCount + amount)
     setQueueCount(next)
-    if (joined && queueCount < 10 && next >= 10) setScreen('activated')
+    if (joined && queueCount < 10 && next >= 10) { playTone(760); setScreen('activated') }
   }
   const confirmOrder = ({ subtotal, deliveryFee, total }) => {
     const selected = menuItems.filter((item) => cart[item.id] > 0).map((item) => ({ ...item, qty: cart[item.id] }))
     const id = String(Math.floor(100000 + Math.random() * 900000))
     setOrder({ id, items: selected, subtotal, deliveryFee: feePerStudent, total: subtotal + feePerStudent, students: queueCount, status: 'Order confirmed' })
+    setAnalytics((value) => ({ ...value, confirmations: value.confirmations + 1 }))
+    playTone(720)
     setTrackingStep(0)
     setScreen('tracking')
   }
@@ -428,17 +481,20 @@ export default function App() {
     })
   }
   const verifyOtp = () => {
-    if (otpEntry === otp) { setOtpError(''); setVerified(true); setScreen('verified'); if (order) setOrder({ ...order, status: 'Pickup complete' }) }
+    if (otpEntry === otp) { setOtpError(''); setVerified(true); setAnalytics((value) => ({ ...value, pickups: value.pickups + 1 })); playTone(880); setScreen('verified'); if (order) setOrder({ ...order, status: 'Pickup complete' }) }
     else setOtpError('That code doesn’t match. Please check the demo OTP above and try again.')
   }
   const resetDemo = () => {
     setScreen('home'); setCart({}); setQueueCount(7); setJoined(false); setSecondsLeft(900)
     setOrder(null); setTrackingStep(0); setOtp('4826'); setOtpEntry(''); setOtpError(''); setVerified(false); setDemoOpen(false)
+    setAnalytics({ queueJoins: 0, confirmations: 0, pickups: 0 })
   }
   const currentNav = screen === 'home' ? 'home' : ['menu', 'queue', 'activated', 'cancelled', 'expired'].includes(screen) ? 'pool' : ['tracking', 'pickup', 'verified'].includes(screen) ? 'orders' : screen
   const orderStatus = order ? (screen === 'verified' ? 'Pickup complete' : trackingStages[trackingStep]) : ''
 
   return <div className="app-shell">
+    {showIntro && <IntroOverlay onClose={() => setShowIntro(false)} />}
+    {(screen === 'activated' || verified) && <CelebrationConfetti />}
     <Header onHome={() => navigate('home')} onPool={() => navigate('pool')} onOrders={() => navigate('orders')} onNotify={() => setToast(true)} onProfile={() => navigate('profile')} active={currentNav} />
     {screen === 'home' && <HomeScreen onExplore={explore} onNavigate={navigate} />}
     {screen === 'menu' && <MenuScreen cart={cart} onChangeQty={changeQty} onJoin={joinQueue} onHome={() => navigate('home')} initialQuery={filterSearch} />}
@@ -449,10 +505,10 @@ export default function App() {
     {screen === 'cancelled' && <CancelledScreen onMenu={() => explore()} onReset={resetDemo} />}
     {screen === 'expired' && <ExpiredScreen queueCount={queueCount} onMenu={() => explore()} onReset={resetDemo} />}
     {screen === 'orders' && <OrdersScreen order={order} orderStatus={orderStatus} onOpenOrder={() => setScreen(verified ? 'verified' : trackingStep === 6 ? 'pickup' : 'tracking')} onExplore={() => explore()} />}
-    {screen === 'profile' && <ProfileScreen onReset={resetDemo} onExplore={() => explore()} />}
+    {screen === 'profile' && <ProfileScreen onReset={resetDemo} onExplore={() => explore()} analytics={analytics} />}
     <footer className="site-footer"><span>© Swiggy Campus Pool · A concept prototype</span><span>Made for hungry campuses <span className="footer-heart">♥</span></span></footer>
     <BottomNav active={currentNav} onNavigate={navigate} />
-    <DemoPanel open={demoOpen} onToggle={() => setDemoOpen(!demoOpen)} onAdd={addStudents} onReset={resetDemo} onCutoff={() => { setJoined(false); setScreen('cancelled') }} onExpire={() => { setSecondsLeft(0); setScreen('expired'); setJoined(false) }} onAdvance={advanceTracking} canAdvance={screen === 'tracking' && trackingStep < trackingStages.length - 1} canCutoff={screen === 'queue'} isActive={activeDemo} />
+    <DemoPanel open={demoOpen} onToggle={() => setDemoOpen(!demoOpen)} onAdd={addStudents} onReset={resetDemo} onCutoff={() => { setJoined(false); setScreen('cancelled') }} onExpire={() => { setSecondsLeft(0); setScreen('expired'); setJoined(false) }} onAdvance={advanceTracking} canAdvance={screen === 'tracking' && trackingStep < trackingStages.length - 1} canCutoff={screen === 'queue'} isActive={activeDemo} soundEnabled={soundEnabled} onToggleSound={() => setSoundEnabled((value) => !value)} />
     <NotificationToast show={toast} onClose={() => setToast(false)} />
   </div>
 }
