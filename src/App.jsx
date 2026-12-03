@@ -148,7 +148,7 @@ function HomeScreen({ onExplore, onNavigate }) {
     </section>
 
     <section className="slots-row">
-      <button className="slot-card slot-live" onClick={onExplore}>
+      <button className="slot-card slot-live" onClick={() => onExplore()}>
         <div className="slot-icon"><MoonIcon /></div><div className="slot-copy"><span className="slot-caption"><span className="live-dot" /> LIVE TONIGHT</span><b>Night Slot</b><small>7:00 PM – 8:00 PM</small></div><ChevronRight size={19} />
       </button>
       <div className="slot-card slot-soon">
@@ -181,12 +181,13 @@ function ComingSoon() {
 }
 
 function MenuScreen({ cart, onChangeQty, onJoin, onHome, initialQuery }) {
-  const [filter, setFilter] = useState(() => ({ Biryani: 'Biryani', 'Rice & Meals': 'Meals', Rolls: 'Rolls' }[initialQuery] || 'All items'))
+  const safeQuery = typeof initialQuery === 'string' ? initialQuery : ''
+  const [filter, setFilter] = useState(() => ({ Biryani: 'Biryani', 'Rice & Meals': 'Meals', Rolls: 'Rolls' }[safeQuery] || 'All items'))
   const [search, setSearch] = useState(() => {
-    if (['Biryani', 'Rice & Meals', 'Rolls'].includes(initialQuery)) return ''
-    if (initialQuery === 'Desserts') return 'dessert'
-    if (initialQuery === 'Snacks') return 'samosa'
-    return initialQuery
+    if (['Biryani', 'Rice & Meals', 'Rolls'].includes(safeQuery)) return ''
+    if (safeQuery === 'Desserts') return 'dessert'
+    if (safeQuery === 'Snacks') return 'samosa'
+    return safeQuery
   })
   const categories = ['All items', 'Biryani', 'Meals', 'Rolls', 'Travel friendly']
   const filtered = menuItems.filter((item) => {
@@ -455,7 +456,7 @@ export default function App() {
     }
     if (target === 'home' || target === 'orders' || target === 'profile') setScreen(target)
   }
-  const explore = (search = '') => { setFilterSearch(search); setScreen('menu') }
+  const explore = (search = '') => { setFilterSearch(typeof search === 'string' ? search : ''); setScreen('menu') }
   const changeQty = (id, qty) => setCart((current) => ({ ...current, [id]: Math.max(0, qty) }))
   const joinQueue = () => { setJoined(true); setAnalytics((value) => ({ ...value, queueJoins: value.queueJoins + 1 })); playTone(520); setScreen(queueCount >= 10 ? 'activated' : 'queue') }
   const addStudents = (amount) => {
