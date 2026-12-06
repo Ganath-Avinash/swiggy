@@ -34,8 +34,8 @@ The interactive web prototype models the end-to-end student experience scoped to
 - **Swiggy MCP Adapter:** Structured in [`src/services/swiggyMcp.js`](./src/services/swiggyMcp.js) for `https://mcp.swiggy.com/food` and `https://mcp.swiggy.com/im` with automatic fallback to the curated 25 km Amrita dataset.
 
 **Prototype Links:**
-- **3-Minute Demo Video:** `[Add Demo Video Link Here]`
-- **Live Deployed Site:** `[Add Live Site URL Here]`
+- **3-Minute Demo Video:** `https://youtu.be/AomeUBQujVY`
+- **Live Deployed Site:** `https://swiggy-gamma-six.vercel.app/`
 
 ---
 
