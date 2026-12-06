@@ -166,26 +166,27 @@ function HomeScreen({ onExplore, onNavigate }) {
       <div className="distance-copy"><span className="section-kicker">MADE FOR FAR-FLUNG CRAVINGS</span><h3>Great food, even when the city feels miles away.</h3><p>We bring orders from the city together, so your campus gets one smoother, smarter delivery.</p></div>
       <div className="distance-stat"><b>One trip.</b><span>Shared by your campus.</span></div>
     </section>
-    <CampusStaySection />
+    <CampusRestaurantSection />
     <ComingSoon />
   </main>
 }
 
 function MoonIcon() { return <span className="moon-icon">☾</span> }
 
-function CampusStaySection() {
-  const campusMapUrl = 'https://www.google.com/maps?q=Amrita+Vishwa+Vidyapeetham,+Chennai+Campus,+Vengal&output=embed'
-  const hotelMapsUrl = 'https://www.google.com/maps/search/hotels+near+Amrita+Vishwa+Vidyapeetham+Chennai+Campus+Vengal/'
+function CampusRestaurantSection() {
+  const campusMapUrl = 'https://www.google.com/maps?q=restaurants+near+Amrita+Vishwa+Vidyapeetham+Chennai+Campus+Vengal&output=embed'
+  const nearbyRestaurantSearch = 'https://www.google.com/maps/search/restaurants+near+Amrita+Vishwa+Vidyapeetham+Chennai+Campus+Vengal/'
+  const extendedRestaurantSearch = 'https://www.google.com/maps/search/restaurants+within+20+km+of+Amrita+Vishwa+Vidyapeetham+Chennai+Campus/'
 
   return <section className="campus-map-section">
     <div className="section-heading">
-      <div><span className="section-kicker">CAMPUS & STAYS</span><h2>Visit, stay or plan around campus</h2></div>
-      <a className="text-link" href={hotelMapsUrl} target="_blank" rel="noreferrer">View all nearby hotels <ArrowRight size={15} /></a>
+      <div><span className="section-kicker">CAMPUS & LOCAL FOOD</span><h2>Find restaurants around campus</h2></div>
+      <a className="text-link" href={extendedRestaurantSearch} target="_blank" rel="noreferrer">Explore restaurants up to 20 km away <ArrowRight size={15} /></a>
     </div>
     <div className="campus-map-grid">
       <div className="campus-map-card">
         <iframe
-          title="Map showing Amrita Vishwa Vidyapeetham Chennai Campus"
+          title="Restaurants near Amrita Vishwa Vidyapeetham Chennai Campus"
           src={campusMapUrl}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
@@ -193,23 +194,23 @@ function CampusStaySection() {
         />
         <div className="campus-map-label">
           <span className="campus-map-pin"><MapPin size={16} /></span>
-          <div><b>Amrita Vishwa Vidyapeetham</b><small>Chennai Campus · Vengal</small></div>
+          <div><b>Restaurants near Amrita Vishwa Vidyapeetham</b><small>Chennai Campus · Vengal</small></div>
         </div>
       </div>
-      <div className="nearby-stays">
-        <div className="nearby-stays-heading">
-          <span className="section-kicker">NEARBY ACCOMMODATION</span>
-          <b>Hotels around Vengal</b>
-          <p>Browse stay options in and around the campus, including places up to 20 km away.</p>
+      <div className="nearby-restaurants">
+        <div className="nearby-restaurants-heading">
+          <span className="section-kicker">RESTAURANTS & FOOD</span>
+          <b>Pick a local favourite</b>
+          <p>Browse nearby places on the map, check their menus, and choose where you’d like to order from.</p>
         </div>
-        <a className="stay-option" href="https://www.google.com/maps/search/hotels+near+Vengal,+Chennai/" target="_blank" rel="noreferrer">
-          <span className="stay-icon">⌂</span><div><b>Stays near Vengal</b><small>Closest options around campus</small></div><ChevronRight size={16} />
+        <a className="restaurant-option" href="https://www.google.com/maps/search/Canteen+AVV+Vengal/" target="_blank" rel="noreferrer">
+          <span className="restaurant-option-icon"><Utensils size={16} /></span><div><b>Canteen AVV</b><small>On-campus dining · view on map</small></div><ChevronRight size={16} />
         </a>
-        <a className="stay-option" href="https://www.google.com/maps/search/hotels+near+Ponneri,+Chennai/" target="_blank" rel="noreferrer">
-          <span className="stay-icon">⌂</span><div><b>Hotels in Ponneri</b><small>Nearby town · explore on map</small></div><ChevronRight size={16} />
+        <a className="restaurant-option" href={nearbyRestaurantSearch} target="_blank" rel="noreferrer">
+          <span className="restaurant-option-icon"><MapPin size={16} /></span><div><b>Restaurants near campus</b><small>Explore mapped options around Vengal</small></div><ChevronRight size={16} />
         </a>
-        <a className="stay-option" href="https://www.google.com/maps/search/hotels+near+Gummidipoondi,+Chennai/" target="_blank" rel="noreferrer">
-          <span className="stay-icon">⌂</span><div><b>Hotels in Gummidipoondi</b><small>Extended search · within 20 km</small></div><ChevronRight size={16} />
+        <a className="restaurant-option" href={extendedRestaurantSearch} target="_blank" rel="noreferrer">
+          <span className="restaurant-option-icon"><Search size={16} /></span><div><b>More places to order from</b><small>Expand your search up to 20 km</small></div><ChevronRight size={16} />
         </a>
       </div>
     </div>
