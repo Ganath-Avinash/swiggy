@@ -1266,6 +1266,30 @@ button:disabled {
   transition: border-color 0.18s, background 0.18s;
 }
 
+.footer-person-card {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.footer-person-card a.footer-person-mail {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 8px 10px 4px;
+}
+
+.footer-person-card a.footer-person-gh {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 2px 10px 8px 34px;
+  font-size: 11px;
+  color: #ffb173;
+  gap: 5px;
+}
+
 .footer-contact-list a:hover {
   border-color: var(--orange);
   background: rgba(252, 128, 25, 0.12);

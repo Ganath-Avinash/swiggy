@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowDown, ArrowLeft, ArrowRight, Award, Bell, Check, CheckCircle2, ChevronDown,
-  ChevronRight, Clock3, Coffee, Gift, GraduationCap, Heart, Home, Info, LogIn, Mail, MapPin,
+  ChevronRight, Clock3, Coffee, ExternalLink, Gift, Globe, GraduationCap, Heart, Home, Info, LogIn, Mail, MapPin,
   Menu, Minus, Moon, PackageCheck, Pause, Play, Plus, Search, ShieldCheck, ShoppingBag,
   ShoppingBasket, SlidersHorizontal, Sparkles, Star, Sun, Tag, TicketCheck, Truck, Users,
   Utensils, Volume2, VolumeX, Wallet, X, Zap
@@ -1289,9 +1289,15 @@ function Footer({ onNavigate, onExplore }) {
           <div className="footer-col">
             <h4>Contact Us</h4>
             <div className="footer-contact-list">
-              <a href="mailto:ganathavinash.gr@gmail.com"><Mail size={14} /><span><b>Ganath Avinash</b><small>ganathavinash.gr@gmail.com</small></span></a>
-              <a href="mailto:mithu16905@gmail.com"><Mail size={14} /><span><b>Mithra</b><small>mithu16905@gmail.com</small></span></a>
-              <a href="https://github.com/mithra163/swiggy" target="_blank" rel="noreferrer"><GraduationCap size={14} /><span><b>Project GitHub</b><small>github.com/mithra163/swiggy</small></span></a>
+              <div className="footer-person-card">
+                <a href="mailto:mithu16905@gmail.com" className="footer-person-mail"><Mail size={14} /><span><b>H Mithra</b><small>mithu16905@gmail.com</small></span></a>
+                <a href="https://github.com/mithra163" target="_blank" rel="noreferrer" className="footer-person-gh"><ExternalLink size={12} /> github.com/mithra163</a>
+              </div>
+              <div className="footer-person-card">
+                <a href="mailto:ganathavinash.gr@gmail.com" className="footer-person-mail"><Mail size={14} /><span><b>Ganath Avinash G R</b><small>ganathavinash.gr@gmail.com</small></span></a>
+                <a href="https://github.com/Ganath-Avinash" target="_blank" rel="noreferrer" className="footer-person-gh"><ExternalLink size={12} /> github.com/Ganath-Avinash</a>
+              </div>
+              <a href="https://www.swiggy.com" target="_blank" rel="noreferrer"><Globe size={14} /><span><b>Swiggy</b><small>swiggy.com · Brand &amp; Image Credits</small></span></a>
             </div>
           </div>
         </div>

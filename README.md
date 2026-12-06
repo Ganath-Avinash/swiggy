@@ -1,209 +1,81 @@
-# Swiggy Campus Pool - v1
+# Swiggy Campus Pool
 
-A group-order aggregation and scheduled delivery platform designed to connect university campuses with city restaurants through shared logistics and dynamic cost distribution.
-
-[![React](https://img.shields.io/badge/React-18.3.1-black?style=flat-square&logo=react)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-6.0.5-black?style=flat-square&logo=vite)](https://vitejs.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.0.0-black?style=flat-square&logo=tailwindcss)](https://tailwindcss.com/)
-[![PWA Ready](https://img.shields.io/badge/PWA-Supported-black?style=flat-square)](https://web.dev/progressive-web-apps/)
-[![Vercel Deployment](https://img.shields.io/badge/Deployment-Vercel-black?style=flat-square&logo=vercel)](https://vercel.com/)
+A group-order aggregation and scheduled batch delivery platform connecting remote university campuses (up to 25 km outside city centers) with **Swiggy Food** and **Swiggy Instamart** through dynamic shared logistics.
 
 ---
 
-## Overview
+## 1. Business Case
 
-University campuses and student residences located outside city limits face persistent food delivery challenges:
-- High distance surcharges (frequently exceeding ₹150–₹300 per order).
-- Delivery partner shortages and route unviability for individual meal drops.
-- High minimum order thresholds that penalize single orders.
+Residential campuses situated 12–25 km from urban restaurant corridors are currently delivery dead zones. Single orders incur ₹150–₹300+ in transit costs, riders reject deadhead return trips, and small student baskets generate negative unit economics.
 
-**Swiggy Campus Pool** addresses these issues through batched, scheduled delivery slots. Orders from partnered city kitchens are consolidated into a single vehicle run and dispatched to a designated campus pickup hub (such as the Hostel Gate). The logistics cost is distributed dynamically across all participants, reducing individual delivery fees to as low as ₹10.
+**Swiggy Campus Pool** turns unprofitable outer-city demand into guaranteed, zero-loss batch runs:
 
----
+- **Zero-Loss Dispatch Gate:** Trips activate only when **10 or more students** join the queue (`10 × ₹50 = ₹500` baseline dispatch breakeven). Slots under 10 students auto-cancel with zero charge.
+- **Zero-CAC Viral Loop:** Delivery cost splits dynamically (`max(₹10, ₹500 / n)`), motivating students to invite hostel mates to drop their own fee from ₹50 down to the **₹10 minimum floor**.
+- **Higher AOV & Blended Margin:** Combining **Swiggy Food** (travel-friendly meals) and **Swiggy Instamart** (snacks, beverages, daily essentials) on the same shared vehicle increases basket size and gross margin with zero extra logistics trips.
+- **10x Last-Mile Density:** Orders arrive at a single **Hostel Gate** pickup hub in labelled containers (`Name · Hostel · Room · Order ID`) verified by 4-digit OTP.
+- **Surplus Above 50 Students:** Pool contributions beyond 50 students at ₹10 fund additional vehicles or rider incentives.
 
-## Core System Features
-
-### 1. Dynamic Shared Delivery Fee
-The fixed city transit expense (baseline ₹500) is divided equally among all students participating in the delivery slot, subject to a minimum floor price of ₹10.
-
-| Participating Students | Delivery Fee per Student | Effective Savings vs. Individual Delivery (₹150+) |
-|:---:|:---:|:---:|
-| 10 (Activation Threshold) | ₹50.00 | 66.7% |
-| 15 | ₹33.33 | 77.8% |
-| 20 | ₹25.00 | 83.3% |
-| 30 | ₹16.67 | 88.9% |
-| 40 | ₹12.50 | 91.7% |
-| 50+ | ₹10.00 (Protected Floor) | 93.3%+ |
-
-### 2. Threshold-Based Activation and Queue Mechanics
-- **Risk-Free Pre-Join**: Students select items and join the pool with no immediate charge.
-- **Activation Gate**: A minimum cohort of 10 students triggers the delivery slot and opens a 15-minute confirmation countdown.
-- **Waitlist Reallocation**: Unconfirmed orders after 15 minutes are automatically transferred to waitlisted students, preserving slot viability.
-
-### 3. Curated Travel-Optimized Menu
-- Partner restaurants include Biryani House, Spice Express, and City Food Corner.
-- Filtering by dietary preference (Vegetarian and Non-Vegetarian) and item category.
-- Focus on menu items that maintain quality and temperature over extended transit times.
-
-### 4. Seven-Stage Order Lifecycle Tracking
-Simulated real-time status progression from preparation to campus handover:
-1. Order confirmed
-2. Orders sent to restaurants
-3. Food being prepared
-4. Bulk pickup in progress
-5. Vehicle on the way to campus
-6. Reached campus collection point
-7. Ready for pickup
-
-### 5. Secure OTP Campus Collection
-Consolidated orders arrive at a centralized campus drop point (Hostel Gate). Students present a unique 4-digit One-Time Password (OTP) to authenticate pickup and eliminate order confusion.
-
-### 6. Interactive Presentation and Simulation Controls
-A built-in demonstration panel allows presenters to evaluate edge cases and user journeys:
-- Cohort increments (+1, +3, +10 students) to illustrate real-time fee scaling.
-- Slot lifecycle simulations (manual cutoff, 15-minute expiration, and step-by-step tracking advancement).
-- Audio feedback synthesized via the Web Audio API.
-- Embedded pitch sequence for structured demonstrations.
-
-### 7. Progressive Web App (PWA) Architecture
-- Fully installable across mobile and desktop environments via web application manifest.
-- Service worker implementation (`sw.js`) providing offline asset caching and shell resilience.
+**Business Case Resources:**
+- **Presentation Deck (PPT):** `[Add PPT Link Here]`
+- **Detailed Business Case (DOCX):** [`docs/Swiggy_Campus_Pool_Business_Case.docx`](./docs/Swiggy_Campus_Pool_Business_Case.docx)
+- **Detailed Business Case (Markdown):** [`docs/Swiggy_Campus_Pool_Business_Case.md`](./docs/Swiggy_Campus_Pool_Business_Case.md)
 
 ---
 
-## Mathematical Formulation
+## 2. Prototype Case
 
-The delivery fee per student, $F(n)$, as a function of the pool size $n$, is defined as:
+The interactive web prototype models the end-to-end student experience scoped to **Amrita Vishwa Vidyapeetham, Chennai Campus (Vengal)** within a **25 km** radius:
 
-$$F(n) = \max\left(10, \; \frac{500}{n}\right) \quad \text{for } n \ge 1$$
+- **Student Onboarding & Container Labelling:** Captures student name, 10-digit mobile number, college, hostel block, and room number to generate physical container labels.
+- **Interactive 25 km Campus Map:** Built with **Leaflet + OpenStreetMap** centered on Amrita Chennai (`13.2461° N, 80.0263° E`), displaying nearby Food kitchens and Instamart pods with radius filters (`≤ 5 km`, `≤ 15 km`, `≤ 25 km`).
+- **Unified Food + Instamart Cart:** Combines travel-friendly dishes and hostel essentials into one shared Night Slot (`7:00–8:00 PM`) queue.
+- **Live Queue, 15-Min Confirm & OTP Handover:** Includes a **Demo Mode** panel with an **Auto-Stream Students Joining** simulator (`₹50 → ₹10`), 15-minute confirmation timer, waitlist reallocation / cutoff cancellation edge cases, 7-stage transit timeline, and OTP (`4826`) pickup verification.
+- **Swiggy MCP Adapter:** Structured in [`src/services/swiggyMcp.js`](./src/services/swiggyMcp.js) for `https://mcp.swiggy.com/food` and `https://mcp.swiggy.com/im` with automatic fallback to the curated 25 km Amrita dataset.
 
-Where:
-- $500$ represents the baseline city dispatch cost in INR (₹).
-- $n$ represents the total count of joined students ($n \ge 10$ required for dispatch activation).
-- $10$ represents the protected minimum fee in INR (₹).
-
----
-
-## Technical Stack
-
-| Category | Technology | Usage |
-|:---|:---|:---|
-| **Frontend Framework** | React 18 (`react`, `react-dom`) | UI components, state management (`useState`, `useEffect`, `useMemo`) |
-| **Tooling & Bundler** | Vite 6 (`vite`, `@vitejs/plugin-react`) | Development server and production build bundling |
-| **Styling** | Tailwind CSS v4 (`tailwindcss`, `@tailwindcss/vite`) | Utility classes and layout configuration |
-| **Design System** | Custom CSS Variables | Brand typography (Outfit, DM Sans), color tokens, micro-animations |
-| **Iconography** | Lucide React (`lucide-react`) | System UI icons |
-| **Audio** | Web Audio API | In-browser synthesis for feedback tones |
-| **Hosting & CI** | Vercel | Single-page application routing and deployment |
+**Prototype Links:**
+- **3-Minute Demo Video:** `[Add Demo Video Link Here]`
+- **Live Deployed Site:** `[Add Live Site URL Here]`
 
 ---
 
-## Repository Structure
+## 3. Tech Stack Used
 
-```plaintext
-swiggy/
-├── public/
-│   ├── campus-pool-icon.svg   # Vector brand icon
-│   ├── manifest.webmanifest   # PWA application manifest
-│   └── sw.js                  # Service worker for offline caching
-├── src/
-│   ├── App.jsx                # Application views, state machines, and demo controls
-│   ├── index.css              # Typography, CSS variables, and component styles
-│   └── main.jsx               # React DOM hydration and service worker registration
-├── index.html                 # Application entry page and font imports
-├── package.json               # Dependency definitions and build scripts
-├── vercel.json                # Production deployment and URL rewrite rules
-├── vite.config.js             # Vite build and plugin configurations
-└── README.md                  # System documentation
-```
+- **Frontend:** React 18, Vite 6
+- **Styling:** Tailwind CSS v4, Custom CSS Design System (`Poppins`, `Figtree`, `Inter`)
+- **Maps & Icons:** Leaflet, OpenStreetMap, Lucide React
+- **Integration Layer:** Swiggy MCP JSON-RPC 2.0 Adapter (`Food` & `Instamart` schemas)
+- **Deployment & PWA:** Vercel, Service Worker + Web App Manifest
 
 ---
 
-## Demonstration Workflow
+## 4. About This Project & How to Run Locally
 
-To inspect the primary user journey using the presentation tools:
-
-1. **Item Selection**: Select dishes from the Home or Menu views.
-2. **Queue Entry**: Select **Review & join** to enter the pre-activation queue (initialized at 7 students).
-3. **Threshold Trigger**: In **Demo Mode**, select **+3 Students** to achieve the 10-student requirement. The view updates to the active confirmation screen.
-4. **Fee Reduction**: Select **+10 Students** to observe the delivery fee adjust downward.
-5. **Checkout**: Select **Confirm & Pay** to simulate order confirmation and generate an Order ID.
-6. **Logistics Tracking**: Select **Next tracking step** in the demo panel to advance through transit milestones until reaching the campus collection point.
-7. **Order Verification**: Enter the assigned 4-digit code (default: `4826`) on the pickup screen to confirm receipt.
-
----
-
-## Local Development
+### About
+This project was designed and built as a product & engineering case study demonstrating how scheduled cohort batching can unlock remote university campuses sustainably for Swiggy Food and Swiggy Instamart.
 
 ### Prerequisites
-- Node.js (version 18.0.0 or higher)
-- npm, pnpm, or yarn
+- Node.js 18+ and `npm`
 
-### Setup
+### Run Locally
+```bash
+git clone https://github.com/mithra163/swiggy.git
+cd swiggy
+npm install
+npm run dev
+```
+Open `http://localhost:5173` in your browser.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/swiggy-campus-pool.git
-   cd swiggy
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-   Navigate to `http://localhost:5173`.
-
-4. Compile for production:
-   ```bash
-   npm run build
-   ```
-
-5. Preview the production build:
-   ```bash
-   npm run preview
-   ```
-
----
-
-## Deployment
-
-The project contains pre-configured routing rules for Vercel in [`vercel.json`](file:///c:/Main/College/College_Stuff/SEM-6/Swiggy/Project/swiggy/vercel.json):
-
-```json
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "vite",
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
-}
+### Production Build
+```bash
+npm run build
+npm run preview
 ```
 
-Deployments can be executed directly through the Vercel CLI or via GitHub repository integration.
-
 ---
 
-## Future Enhancements
+## 5. Copyright & Attribution
 
-- **Secondary Meal Slots**: Scheduling for afternoon lunch cohorts.
-- **Hostel-Level Micro-Pools**: Sub-clustering by residence hall or block for targeted handovers.
-- **Fleet Telemetry**: Real-time GPS mapping during transit from city kitchens.
-- **Campus Meal Pass**: Monthly pooling subscription plans for recurring users.
-- **Multi-Campus Scaling**: Federation across adjacent university facilities.
+Copyright (c) 2026 **H Mithra** ([mithu16905@gmail.com](mailto:mithu16905@gmail.com) · [github.com/mithra163](https://github.com/mithra163)) and **Ganath Avinash G R** ([ganathavinash.gr@gmail.com](mailto:ganathavinash.gr@gmail.com) · [github.com/Ganath-Avinash](https://github.com/Ganath-Avinash)). All rights reserved for the Campus Pool prototype architecture, source code, and business case documentation.
 
----
-
-## License and Attribution
-
-This repository is an academic prototype developed for demonstration and concept evaluation purposes.  
-All third-party trademarks, logos, and brand names remain the property of their respective owners.
+**Third-Party Attribution:** Swiggy name, logos, Food and Instamart trademarks, product imagery, and Swiggy MCP schemas remain the intellectual property of **Swiggy (Bundl Technologies Pvt. Ltd.)** ([swiggy.com](https://www.swiggy.com)). Map tiles and geographic data are provided by **OpenStreetMap contributors**.
