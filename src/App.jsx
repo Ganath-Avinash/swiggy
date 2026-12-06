@@ -52,7 +52,7 @@ function Logo({ small = false, light = false }) {
   const swiggyLogo = resolveImg('swiggy-logo')
   return (
     <div className={`brand-mark ${small ? 'brand-mark-small' : ''} ${light ? 'brand-mark-light' : ''}`} aria-label="Swiggy Campus Pool">
-      <span className="brand-icon">
+      <span className={`brand-icon ${swiggyLogo ? 'has-logo-img' : ''}`}>
         {swiggyLogo ? <img src={swiggyLogo} alt="Swiggy" className="brand-logo-img" /> : <Utensils size={small ? 16 : 19} strokeWidth={2.6} />}
       </span>
       <span className="brand-word">swiggy<span>campus pool</span></span>

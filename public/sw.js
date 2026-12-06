@@ -1,5 +1,5 @@
-const CACHE = 'campus-pool-v1'
-const CORE = ['/', '/manifest.webmanifest', '/campus-pool-icon.svg']
+const CACHE = 'campus-pool-v2'
+const CORE = ['/', '/manifest.webmanifest', '/swiggy-favicon.png?v=2']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)))
