@@ -244,6 +244,10 @@ function MenuScreen({ cart, onChangeQty, onJoin, onHome, initialQuery }) {
       || (filter === 'Travel friendly' && item.tag === 'Travel friendly')
     return matchesSearch && matchesCategory
   })
+  const restaurantGroups = [...new Set(filtered.map((item) => item.restaurant))].map((restaurant) => ({
+    restaurant,
+    items: filtered.filter((item) => item.restaurant === restaurant),
+  }))
   const itemCount = Object.values(cart).reduce((sum, qty) => sum + qty, 0)
   const subtotal = menuItems.reduce((sum, item) => sum + item.price * (cart[item.id] || 0), 0)
   return <main className="page menu-page">
@@ -256,10 +260,12 @@ function MenuScreen({ cart, onChangeQty, onJoin, onHome, initialQuery }) {
     <section className="menu-content">
       <div className="menu-heading"><div><span className="section-kicker">PICK YOUR HAPPY</span><h2>Tonight's menu</h2><p>From campus-loved kitchens across the city</p></div><div className="menu-search"><Search size={16} /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Find a dish" /></div></div>
       <div className="filter-row">{categories.map((category) => <button onClick={() => setFilter(category)} className={`filter-chip ${filter === category ? 'selected' : ''}`} key={category}>{category}</button>)}</div>
-      <div className="food-grid">{filtered.map((item) => <FoodCard key={item.id} item={item} quantity={cart[item.id] || 0} onChange={(qty) => onChangeQty(item.id, qty)} />)}</div>
+      <div className="restaurant-menu-list">{restaurantGroups.map(({ restaurant, items }) => <section className="restaurant-menu-group" key={restaurant}>
+        <div className="restaurant-menu-heading"><div><span className="section-kicker">TONIGHT'S RESTAURANT</span><h3>{restaurant}</h3></div><span>{items.length} {items.length === 1 ? 'dish' : 'dishes'}</span></div>
+        <div className="food-grid">{items.map((item) => <FoodCard key={item.id} item={item} quantity={cart[item.id] || 0} onChange={(qty) => onChangeQty(item.id, qty)} />)}</div>
+      </section>)}</div>
       {!filtered.length && <div className="empty-search"><Search size={24} /><b>No dishes found</b><span>Try another dish or category.</span></div>}
     </section>
-    <section className="restaurant-strip"><span className="section-kicker">OUR CITY PARTNERS</span><div><span><i className="restaurant-dot red" />Biryani House</span><span><i className="restaurant-dot green" />Spice Express</span><span><i className="restaurant-dot yellow" />City Food Corner</span></div></section>
     {itemCount > 0 && <div className="cart-bar"><div className="cart-summary"><span className="cart-bag"><ShoppingBag size={18} /></span><div><b>{itemCount} {itemCount === 1 ? 'item' : 'items'} <span>·</span> {money(subtotal)}</b><small>Food total · delivery fee shared later</small></div></div><button className="button button-orange" onClick={onJoin}>Review & join <ArrowRight size={17} /></button></div>}
   </main>
 }
@@ -279,7 +285,7 @@ function CountdownCompact() {
 function FoodCard({ item, quantity, onChange }) {
   return <article className="food-card">
     <div className="food-image-wrap"><img src={item.image} alt={item.name} /><span className={`veg-indicator ${item.veg ? 'is-veg' : ''}`}><i /></span><span className="food-badge">{item.tag}</span></div>
-    <div className="food-info"><div className="food-title-row"><h3>{item.name}</h3><span className="rating"><Star size={12} fill="currentColor" /> {item.rating}</span></div><span className="restaurant-name">{item.restaurant}</span><p>{item.description}</p><div className="food-bottom"><b>{money(item.price)}</b>{quantity === 0 ? <button className="add-button" onClick={() => onChange(1)}>ADD <Plus size={13} /></button> : <div className="quantity-control"><button aria-label={`Remove one ${item.name}`} onClick={() => onChange(quantity - 1)}><Minus size={13} /></button><b>{quantity}</b><button aria-label={`Add one ${item.name}`} onClick={() => onChange(quantity + 1)}><Plus size={13} /></button></div>}</div></div>
+    <div className="food-info"><div className="food-title-row"><h3>{item.name}</h3><span className="rating"><Star size={12} fill="currentColor" /> {item.rating}</span></div><p>{item.description}</p><div className="food-bottom"><b>{money(item.price)}</b>{quantity === 0 ? <button className="add-button" onClick={() => onChange(1)}>ADD <Plus size={13} /></button> : <div className="quantity-control"><button aria-label={`Remove one ${item.name}`} onClick={() => onChange(quantity - 1)}><Minus size={13} /></button><b>{quantity}</b><button aria-label={`Add one ${item.name}`} onClick={() => onChange(quantity + 1)}><Plus size={13} /></button></div>}</div></div>
   </article>
 }
 
