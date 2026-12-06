@@ -17,14 +17,41 @@ const foodImages = {
 }
 
 const menuItems = [
-  { id: 'chicken-biryani', name: 'Chicken Biryani', restaurant: 'BVK Hotel', price: 229, rating: 4.5, tag: 'Bestseller', image: foodImages.biryani, veg: false, description: 'Slow-cooked dum biryani, fragrant & full of flavour' },
-  { id: 'veg-fried-rice', name: 'Veg Fried Rice', restaurant: 'Spice Express', price: 169, rating: 4.3, tag: 'Travel friendly', image: foodImages.friedRice, veg: true, description: 'Wok-tossed rice with garden vegetables' },
-  { id: 'kerala-parotta', name: 'Kerala Parotta · 2 pcs', restaurant: 'City Food Corner', price: 89, rating: 4.2, tag: 'Travel friendly', image: foodImages.parotta, veg: true, description: 'Flaky, layered and made fresh to order' },
-  { id: 'paneer-roll', name: 'Paneer Tikka Roll', restaurant: 'Spice Express', price: 149, rating: 4.4, tag: 'Popular', image: foodImages.paneer, veg: true, description: 'Smoky paneer wrapped with crunchy greens' },
-  { id: 'chicken-shawarma', name: 'Chicken Shawarma', restaurant: 'City Food Corner', price: 179, rating: 4.3, tag: 'Travel friendly', image: foodImages.shawarma, veg: false, description: 'Juicy spiced chicken, wrapped for the road' },
-  { id: 'samosa-box', name: 'Masala Samosa Box · 4 pcs', restaurant: 'Spice Express', price: 99, rating: 4.4, tag: 'Snack time', image: foodImages.parotta, veg: true, description: 'Crisp, golden samosas with a tangy dip' },
-  { id: 'dessert-box', name: 'Gulab Jamun Dessert Box', restaurant: 'BVK Hotel', price: 119, rating: 4.6, tag: 'Sweet finish', image: foodImages.dessert, veg: true, description: 'A little something sweet for the whole gang' },
+  { id: 'bvk-chicken-biryani', name: 'Chicken Biryani', restaurant: 'BVK Hotel', category: 'Biryani', price: 229, rating: 4.5, tag: 'Bestseller', image: foodImages.biryani, veg: false, description: 'Slow-cooked dum biryani, fragrant & full of flavour' },
+  { id: 'bvk-egg-biryani', name: 'Egg Biryani', restaurant: 'BVK Hotel', category: 'Biryani', price: 189, rating: 4.3, tag: 'Popular', image: foodImages.biryani, veg: false, description: 'Fragrant basmati rice with masala egg' },
+  { id: 'bvk-veg-fried-rice', name: 'Veg Fried Rice', restaurant: 'BVK Hotel', category: 'Meals', price: 169, rating: 4.2, tag: 'Travel friendly', image: foodImages.friedRice, veg: true, description: 'Wok-tossed rice with garden vegetables' },
+  { id: 'bvk-chicken-shawarma', name: 'Chicken Shawarma', restaurant: 'BVK Hotel', category: 'Rolls', price: 179, rating: 4.3, tag: 'Travel friendly', image: foodImages.shawarma, veg: false, description: 'Juicy spiced chicken, wrapped for the road' },
+  { id: 'bvk-samosa-box', name: 'Masala Samosa Box · 4 pcs', restaurant: 'BVK Hotel', category: 'Snacks', price: 99, rating: 4.4, tag: 'Snack time', image: foodImages.parotta, veg: true, description: 'Crisp, golden samosas with a tangy dip' },
+  { id: 'bvk-gulab-jamun', name: 'Gulab Jamun Dessert Box', restaurant: 'BVK Hotel', category: 'Desserts', price: 119, rating: 4.6, tag: 'Sweet finish', image: foodImages.dessert, veg: true, description: 'A little something sweet for the whole gang' },
+  { id: 'avv-veg-meals', name: 'South Indian Veg Meals', restaurant: 'Canteen AVV', category: 'Meals', price: 145, rating: 4.4, tag: 'Campus pick', image: foodImages.friedRice, veg: true, description: 'A filling rice meal with homestyle sides' },
+  { id: 'avv-curd-rice', name: 'Curd Rice', restaurant: 'Canteen AVV', category: 'Meals', price: 85, rating: 4.2, tag: 'Comfort food', image: foodImages.friedRice, veg: true, description: 'Cooling curd rice with a light tempering' },
+  { id: 'avv-paneer-roll', name: 'Paneer Tikka Roll', restaurant: 'Canteen AVV', category: 'Rolls', price: 149, rating: 4.3, tag: 'Popular', image: foodImages.paneer, veg: true, description: 'Smoky paneer wrapped with crunchy greens' },
+  { id: 'avv-samosa', name: 'Masala Samosa · 2 pcs', restaurant: 'Canteen AVV', category: 'Snacks', price: 59, rating: 4.1, tag: 'Snack time', image: foodImages.parotta, veg: true, description: 'Crisp, golden samosas with a tangy dip' },
+  { id: 'avv-dessert', name: 'Gulab Jamun', restaurant: 'Canteen AVV', category: 'Desserts', price: 49, rating: 4.3, tag: 'Sweet finish', image: foodImages.dessert, veg: true, description: 'Soft, syrup-soaked sweet bites' },
+  { id: 'ambur-chicken-biryani', name: 'Ambur Chicken Biryani', restaurant: 'Ambur Star Biriyani', category: 'Biryani', price: 249, rating: 4.5, tag: 'Bestseller', image: foodImages.biryani, veg: false, description: 'Aromatic biryani with a southern-style spice mix' },
+  { id: 'ambur-mutton-biryani', name: 'Mutton Biryani', restaurant: 'Ambur Star Biriyani', category: 'Biryani', price: 319, rating: 4.6, tag: 'Popular', image: foodImages.biryani, veg: false, description: 'Slow-cooked mutton with fragrant rice' },
+  { id: 'ambur-egg-biryani', name: 'Egg Biryani', restaurant: 'Ambur Star Biriyani', category: 'Biryani', price: 189, rating: 4.2, tag: 'Value pick', image: foodImages.biryani, veg: false, description: 'Spiced rice served with masala egg' },
+  { id: 'ambur-chicken-65', name: 'Chicken 65', restaurant: 'Ambur Star Biriyani', category: 'Snacks', price: 169, rating: 4.3, tag: 'Shareable', image: foodImages.shawarma, veg: false, description: 'Crisp, spiced chicken bites' },
+  { id: 'ambur-dessert', name: 'Gulab Jamun', restaurant: 'Ambur Star Biriyani', category: 'Desserts', price: 59, rating: 4.4, tag: 'Sweet finish', image: foodImages.dessert, veg: true, description: 'Soft, syrup-soaked dessert' },
+  { id: 'a2b-mini-tiffin', name: 'Mini Tiffin', restaurant: 'A2B · Siruniam', category: 'Meals', price: 159, rating: 4.4, tag: 'Combo', image: foodImages.parotta, veg: true, description: 'A little variety for a filling meal' },
+  { id: 'a2b-veg-meals', name: 'South Indian Veg Meals', restaurant: 'A2B · Siruniam', category: 'Meals', price: 179, rating: 4.5, tag: 'Popular', image: foodImages.friedRice, veg: true, description: 'Rice with a selection of homestyle sides' },
+  { id: 'a2b-idli-vada', name: 'Idli & Vada Combo', restaurant: 'A2B · Siruniam', category: 'Snacks', price: 89, rating: 4.2, tag: 'Classic', image: foodImages.parotta, veg: true, description: 'Soft idlis and crisp vada with chutney' },
+  { id: 'a2b-paneer-roll', name: 'Paneer Tikka Roll', restaurant: 'A2B · Siruniam', category: 'Rolls', price: 149, rating: 4.3, tag: 'Popular', image: foodImages.paneer, veg: true, description: 'Paneer and greens wrapped for the journey' },
+  { id: 'a2b-mysore-pak', name: 'Mysore Pak', restaurant: 'A2B · Siruniam', category: 'Desserts', price: 99, rating: 4.5, tag: 'Sweet finish', image: foodImages.dessert, veg: true, description: 'A rich, traditional sweet treat' },
+  { id: 'daynight-fried-rice', name: 'Chicken Fried Rice', restaurant: 'Day Night Restaurant', category: 'Meals', price: 189, rating: 4.3, tag: 'Travel friendly', image: foodImages.friedRice, veg: false, description: 'Wok-tossed rice with chicken and vegetables' },
+  { id: 'daynight-parotta', name: 'Kerala Parotta · 2 pcs', restaurant: 'Day Night Restaurant', category: 'Meals', price: 89, rating: 4.2, tag: 'Travel friendly', image: foodImages.parotta, veg: true, description: 'Flaky, layered and made fresh to order' },
+  { id: 'daynight-shawarma', name: 'Chicken Shawarma', restaurant: 'Day Night Restaurant', category: 'Rolls', price: 179, rating: 4.3, tag: 'Popular', image: foodImages.shawarma, veg: false, description: 'Juicy spiced chicken wrapped for the road' },
+  { id: 'daynight-samosa', name: 'Masala Samosa Box · 4 pcs', restaurant: 'Day Night Restaurant', category: 'Snacks', price: 99, rating: 4.4, tag: 'Snack time', image: foodImages.parotta, veg: true, description: 'Crisp, golden samosas with a tangy dip' },
+  { id: 'daynight-dessert', name: 'Gulab Jamun Dessert Box', restaurant: 'Day Night Restaurant', category: 'Desserts', price: 119, rating: 4.6, tag: 'Sweet finish', image: foodImages.dessert, veg: true, description: 'A little something sweet for the whole gang' },
 ]
+
+const restaurantLocations = {
+  'BVK Hotel': { area: 'Suggested by you · confirm exact map location', distance: '', mapUrl: 'https://www.google.com/maps/search/?api=1&query=BVK+Hotel+near+Amrita+Vishwa+Vidyapeetham+Chennai' },
+  'Canteen AVV': { area: 'Vengal · on campus', distance: '0.3 km', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Canteen+AVV+Vengal' },
+  'Ambur Star Biriyani': { area: 'Siruniam', distance: '14.9 km', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Ambur+Star+Biriyani+Siruniam' },
+  'A2B · Siruniam': { area: 'Siruniam', distance: '14.9 km', mapUrl: 'https://www.google.com/maps/search/?api=1&query=A2B+Siruniam' },
+  'Day Night Restaurant': { area: 'Pattabiram', distance: '16.2 km', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Day+Night+Restaurant+Pattabiram' },
+}
 
 const futureFeatures = [
   { icon: Coffee, title: 'Afternoon Pool', detail: 'A second daily slot for lunch cravings.' },
@@ -175,7 +202,6 @@ function MoonIcon() { return <span className="moon-icon">☾</span> }
 
 function CampusRestaurantSection() {
   const campusMapUrl = 'https://www.google.com/maps?q=restaurants+near+Amrita+Vishwa+Vidyapeetham+Chennai+Campus+Vengal&output=embed'
-  const nearbyRestaurantSearch = 'https://www.google.com/maps/search/restaurants+near+Amrita+Vishwa+Vidyapeetham+Chennai+Campus+Vengal/'
   const extendedRestaurantSearch = 'https://www.google.com/maps/search/restaurants+within+20+km+of+Amrita+Vishwa+Vidyapeetham+Chennai+Campus/'
 
   return <section className="campus-map-section">
@@ -203,17 +229,27 @@ function CampusRestaurantSection() {
           <b>Pick a local favourite</b>
           <p>Browse nearby places on the map, check their menus, and choose where you’d like to order from.</p>
         </div>
-        <a className="restaurant-option" href="https://www.google.com/maps/search/Canteen+AVV+Vengal/" target="_blank" rel="noreferrer">
-          <span className="restaurant-option-icon"><Utensils size={16} /></span><div><b>Canteen AVV</b><small>On-campus dining · view on map</small></div><ChevronRight size={16} />
+        <a className="restaurant-option" href="https://www.google.com/maps/search/?api=1&query=Canteen+AVV+Vengal" target="_blank" rel="noreferrer">
+          <span className="restaurant-option-icon"><Utensils size={16} /></span><div><b>Canteen AVV</b><small>Vengal · on campus · about 0.3 km</small></div><ChevronRight size={16} />
         </a>
-        <a className="restaurant-option" href={nearbyRestaurantSearch} target="_blank" rel="noreferrer">
-          <span className="restaurant-option-icon"><MapPin size={16} /></span><div><b>Restaurants near campus</b><small>Explore mapped options around Vengal</small></div><ChevronRight size={16} />
+        <a className="restaurant-option" href="https://www.google.com/maps/search/?api=1&query=BVK+Hotel+near+Amrita+Vishwa+Vidyapeetham+Chennai" target="_blank" rel="noreferrer">
+          <span className="restaurant-option-icon"><MapPin size={16} /></span><div><b>BVK Hotel</b><small>Suggested nearby · check exact location</small></div><ChevronRight size={16} />
+        </a>
+        <a className="restaurant-option" href="https://www.google.com/maps/search/?api=1&query=Ambur+Star+Biriyani+Siruniam" target="_blank" rel="noreferrer">
+          <span className="restaurant-option-icon"><Utensils size={16} /></span><div><b>Ambur Star Biriyani</b><small>Siruniam · about 14.9 km</small></div><ChevronRight size={16} />
+        </a>
+        <a className="restaurant-option" href="https://www.google.com/maps/search/?api=1&query=A2B+Siruniam" target="_blank" rel="noreferrer">
+          <span className="restaurant-option-icon"><Utensils size={16} /></span><div><b>A2B · Siruniam</b><small>Siruniam · about 14.9 km</small></div><ChevronRight size={16} />
+        </a>
+        <a className="restaurant-option" href="https://www.google.com/maps/search/?api=1&query=Day+Night+Restaurant+Pattabiram" target="_blank" rel="noreferrer">
+          <span className="restaurant-option-icon"><Utensils size={16} /></span><div><b>Day Night Restaurant</b><small>Pattabiram · about 16.2 km</small></div><ChevronRight size={16} />
         </a>
         <a className="restaurant-option" href={extendedRestaurantSearch} target="_blank" rel="noreferrer">
           <span className="restaurant-option-icon"><Search size={16} /></span><div><b>More places to order from</b><small>Expand your search up to 20 km</small></div><ChevronRight size={16} />
         </a>
       </div>
     </div>
+    <p className="restaurant-data-note">Restaurant locations are mapped listings; distances are approximate straight-line estimates. Menus and prices in this prototype are samples. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>.</p>
   </section>
 }
 
@@ -228,25 +264,22 @@ function ComingSoon() {
 function MenuScreen({ cart, onChangeQty, onJoin, onHome, initialQuery }) {
   const safeQuery = typeof initialQuery === 'string' ? initialQuery : ''
   const [selectedRestaurant, setSelectedRestaurant] = useState(() => safeQuery ? 'All restaurants' : '')
-  const [filter, setFilter] = useState(() => ({ Biryani: 'Biryani', 'Rice & Meals': 'Meals', Rolls: 'Rolls' }[safeQuery] || 'All items'))
+  const [filter, setFilter] = useState(() => ({ Biryani: 'Biryani', 'Rice & Meals': 'Meals', Rolls: 'Rolls', Snacks: 'Snacks', Desserts: 'Desserts' }[safeQuery] || 'All items'))
   const [search, setSearch] = useState(() => {
     if (['Biryani', 'Rice & Meals', 'Rolls'].includes(safeQuery)) return ''
     if (safeQuery === 'Desserts') return 'dessert'
     if (safeQuery === 'Snacks') return 'samosa'
     return safeQuery
   })
-  const categories = ['All items', 'Biryani', 'Meals', 'Rolls', 'Travel friendly']
+  const categories = ['All items', 'Biryani', 'Meals', 'Snacks', 'Rolls', 'Desserts']
   const restaurants = [...new Set(menuItems.map((item) => item.restaurant))].map((restaurant) => ({
     name: restaurant,
     items: menuItems.filter((item) => item.restaurant === restaurant),
+    location: restaurantLocations[restaurant],
   }))
   const filtered = menuItems.filter((item) => {
-    const matchesSearch = `${item.name} ${item.restaurant}`.toLowerCase().includes(search.toLowerCase())
-    const matchesCategory = filter === 'All items'
-      || (filter === 'Biryani' && item.name.toLowerCase().includes('biryani'))
-      || (filter === 'Meals' && (item.name.toLowerCase().includes('rice') || item.name.toLowerCase().includes('parotta')))
-      || (filter === 'Rolls' && (item.name.toLowerCase().includes('roll') || item.name.toLowerCase().includes('shawarma')))
-      || (filter === 'Travel friendly' && item.tag === 'Travel friendly')
+    const matchesSearch = `${item.name} ${item.restaurant} ${item.category}`.toLowerCase().includes(search.toLowerCase())
+    const matchesCategory = filter === 'All items' || item.category === filter
     return matchesSearch && matchesCategory
   })
   const restaurantItems = selectedRestaurant === 'All restaurants'
@@ -256,6 +289,7 @@ function MenuScreen({ cart, onChangeQty, onJoin, onHome, initialQuery }) {
     restaurant,
     items: restaurantItems.filter((item) => item.restaurant === restaurant),
   }))
+  const menuSections = ['Biryani', 'Meals', 'Snacks', 'Rolls', 'Desserts']
   const itemCount = Object.values(cart).reduce((sum, qty) => sum + qty, 0)
   const subtotal = menuItems.reduce((sum, item) => sum + item.price * (cart[item.id] || 0), 0)
   return <main className="page menu-page">
@@ -268,19 +302,29 @@ function MenuScreen({ cart, onChangeQty, onJoin, onHome, initialQuery }) {
     <section className="menu-content">
       {!selectedRestaurant ? <>
         <div className="menu-heading"><div><span className="section-kicker">NEAR YOUR CAMPUS</span><h2>Choose a restaurant</h2><p>Select a place to see its available Campus Pool dishes.</p></div></div>
-        <div className="restaurant-catalog-grid">{restaurants.map(({ name, items }) => <button className="restaurant-catalog-card" key={name} onClick={() => setSelectedRestaurant(name)}>
-          <img src={items[0].image} alt="" />
-          <span className="restaurant-catalog-info"><b>{name}</b><small>{items.length} {items.length === 1 ? 'dish' : 'dishes'} in demo menu</small></span>
-          <ChevronRight size={18} />
-        </button>)}</div>
-        <p className="restaurant-demo-note"><Info size={13} /> Restaurant availability and dishes shown here are demo listings.</p>
+        <div className="restaurant-catalog-grid">{restaurants.map(({ name, items, location }) => <article className="restaurant-catalog-card" key={name}>
+          <button className="restaurant-catalog-select" onClick={() => setSelectedRestaurant(name)}>
+            <img src={items[0].image} alt="" />
+            <span className="restaurant-catalog-info"><b>{name}</b><small>{location.area}</small><small>{location.distance || 'Open map to confirm location'} · {items.length} sample dishes</small></span>
+            <ChevronRight size={18} />
+          </button>
+          <a className="restaurant-map-link" href={location.mapUrl} target="_blank" rel="noreferrer">View map</a>
+        </article>)}</div>
+        <p className="restaurant-demo-note"><Info size={13} /> Menus, prices and ratings are illustrative demo data. Please confirm actual availability with each restaurant.</p>
       </> : <>
         <button className="restaurant-back-link" onClick={() => setSelectedRestaurant('')}><ArrowLeft size={15} /> All restaurants</button>
         <div className="menu-heading"><div><span className="section-kicker">{selectedRestaurant === 'All restaurants' ? 'PICK YOUR HAPPY' : 'RESTAURANT MENU'}</span><h2>{selectedRestaurant === 'All restaurants' ? "Tonight's menu" : selectedRestaurant}</h2><p>{selectedRestaurant === 'All restaurants' ? 'From campus-loved kitchens across the city' : 'Choose dishes from this restaurant for your Campus Pool order.'}</p></div><div className="menu-search"><Search size={16} /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Find a dish" /></div></div>
         <div className="filter-row">{categories.map((category) => <button onClick={() => setFilter(category)} className={`filter-chip ${filter === category ? 'selected' : ''}`} key={category}>{category}</button>)}</div>
         <div className="restaurant-menu-list">{restaurantGroups.map(({ restaurant, items }) => <section className="restaurant-menu-group" key={restaurant}>
-          <div className="restaurant-menu-heading"><div><span className="section-kicker">AVAILABLE DISHES</span><h3>{restaurant}</h3></div><span>{items.length} {items.length === 1 ? 'dish' : 'dishes'}</span></div>
-          <div className="food-grid">{items.map((item) => <FoodCard key={item.id} item={item} quantity={cart[item.id] || 0} onChange={(qty) => onChangeQty(item.id, qty)} />)}</div>
+          {selectedRestaurant === 'All restaurants' && <div className="restaurant-menu-heading"><div><span className="section-kicker">RESTAURANT</span><h3>{restaurant}</h3></div></div>}
+          {menuSections.map((category) => {
+            const categoryItems = items.filter((item) => item.category === category)
+            if (!categoryItems.length) return null
+            return <section className="menu-category-section" key={category}>
+              <div className="menu-category-heading"><h3>{category}</h3><span>{categoryItems.length} {categoryItems.length === 1 ? 'item' : 'items'}</span></div>
+              <div className="food-grid">{categoryItems.map((item) => <FoodCard key={item.id} item={item} quantity={cart[item.id] || 0} onChange={(qty) => onChangeQty(item.id, qty)} />)}</div>
+            </section>
+          })}
         </section>)}</div>
         {!restaurantItems.length && <div className="empty-search"><Search size={24} /><b>No dishes found</b><span>Try another dish or category.</span></div>}
       </>}

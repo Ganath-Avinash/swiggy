@@ -172,14 +172,19 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 .menu-search { width: 190px; height: 36px; padding: 0 10px; display: flex; align-items: center; gap: 7px; border: 1px solid #eae5df; border-radius: 6px; color: #a59c93; background: white; }
 .menu-search input { font-size: 10px; }
 .restaurant-catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
-.restaurant-catalog-card { min-width: 0; min-height: 84px; padding: 10px; display: flex; align-items: center; gap: 11px; border: 1px solid #eeeae5; border-radius: 9px; color: #443c35; background: #fff; text-align: left; transition: transform .18s, border-color .18s, box-shadow .18s; }
+.restaurant-catalog-card { min-width: 0; overflow: hidden; border: 1px solid #eeeae5; border-radius: 9px; background: #fff; transition: transform .18s, border-color .18s, box-shadow .18s; }
 .restaurant-catalog-card:hover { transform: translateY(-2px); border-color: #f3c59f; box-shadow: 0 6px 16px #422b160c; }
-.restaurant-catalog-card > img { width: 61px; height: 61px; flex: none; object-fit: cover; border-radius: 7px; background: #f1ece5; }
+.restaurant-catalog-select { width: 100%; min-height: 84px; padding: 10px 10px 7px; display: flex; align-items: center; gap: 11px; border: 0; color: #443c35; background: transparent; text-align: left; }
+.restaurant-catalog-select > img { width: 61px; height: 61px; flex: none; object-fit: cover; border-radius: 7px; background: #f1ece5; }
 .restaurant-catalog-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 5px; }
 .restaurant-catalog-info b { font: 700 13px Outfit, sans-serif; }
 .restaurant-catalog-info small { color: #968b81; font-size: 9px; }
-.restaurant-catalog-card > svg { flex: none; color: #a59a90; }
+.restaurant-catalog-select > svg { flex: none; color: #a59a90; }
+.restaurant-map-link { display: inline-flex; margin: 0 10px 9px 82px; color: #d9771c; font-size: 9px; font-weight: 700; text-decoration: none; }
+.restaurant-map-link:hover { text-decoration: underline; }
 .restaurant-demo-note { margin: 12px 0 0; display: flex; align-items: center; gap: 6px; color: #a39a91; font-size: 9px; }
+.restaurant-data-note { margin: 12px 0 0; color: #9c9288; font-size: 8px; line-height: 1.5; }
+.restaurant-data-note a { color: #d9771c; }
 .restaurant-back-link { margin: 0 0 12px; padding: 5px 0; display: flex; align-items: center; gap: 5px; border: 0; color: #d9771c; background: transparent; font-size: 10px; font-weight: 700; }
 .filter-row { margin: 17px 0; display: flex; gap: 7px; overflow-x: auto; }
 .filter-chip { flex: none; padding: 7px 12px; border: 1px solid #eee9e3; border-radius: 99px; background: white; color: #766e66; font-size: 9px; font-weight: 700; transition: all .2s; }
@@ -189,6 +194,10 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 .restaurant-menu-heading { min-height: 48px; margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 0 9px; border-bottom: 1px solid #eeeae5; }
 .restaurant-menu-heading h3 { margin: 3px 0 0; color: #302a25; font: 700 16px Outfit, sans-serif; }
 .restaurant-menu-heading > span { color: #978d83; font-size: 9px; }
+.menu-category-section { margin: 0 0 18px; }
+.menu-category-heading { margin: 0 0 10px; padding-bottom: 7px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f0ece7; }
+.menu-category-heading h3 { margin: 0; color: #38312b; font: 700 15px Outfit, sans-serif; }
+.menu-category-heading span { color: #9b9187; font-size: 9px; }
 .food-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .food-card { overflow: hidden; border: 1px solid #eeeae5; border-radius: 10px; background: white; box-shadow: 0 3px 10px #362b1b06; transition: transform .2s, box-shadow .2s; }
 .food-card:hover { transform: translateY(-3px); box-shadow: 0 9px 22px #362b1b12; }
@@ -426,7 +435,8 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 }
 @media (max-width: 760px) {
   .restaurant-catalog-grid { grid-template-columns: 1fr; gap: 8px; }
-  .restaurant-catalog-card { min-height: 76px; }
-  .restaurant-catalog-card > img { width: 56px; height: 56px; }
+  .restaurant-catalog-select { min-height: 76px; }
+  .restaurant-catalog-select > img { width: 56px; height: 56px; }
+  .restaurant-map-link { margin-left: 77px; }
   .restaurant-demo-note { font-size: 8px; }
 }
