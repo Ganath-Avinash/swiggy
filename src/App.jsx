@@ -17,13 +17,13 @@ const foodImages = {
 }
 
 const menuItems = [
-  { id: 'chicken-biryani', name: 'Chicken Biryani', restaurant: 'Biryani House', price: 229, rating: 4.5, tag: 'Bestseller', image: foodImages.biryani, veg: false, description: 'Slow-cooked dum biryani, fragrant & full of flavour' },
+  { id: 'chicken-biryani', name: 'Chicken Biryani', restaurant: 'BVK Hotel', price: 229, rating: 4.5, tag: 'Bestseller', image: foodImages.biryani, veg: false, description: 'Slow-cooked dum biryani, fragrant & full of flavour' },
   { id: 'veg-fried-rice', name: 'Veg Fried Rice', restaurant: 'Spice Express', price: 169, rating: 4.3, tag: 'Travel friendly', image: foodImages.friedRice, veg: true, description: 'Wok-tossed rice with garden vegetables' },
   { id: 'kerala-parotta', name: 'Kerala Parotta · 2 pcs', restaurant: 'City Food Corner', price: 89, rating: 4.2, tag: 'Travel friendly', image: foodImages.parotta, veg: true, description: 'Flaky, layered and made fresh to order' },
   { id: 'paneer-roll', name: 'Paneer Tikka Roll', restaurant: 'Spice Express', price: 149, rating: 4.4, tag: 'Popular', image: foodImages.paneer, veg: true, description: 'Smoky paneer wrapped with crunchy greens' },
   { id: 'chicken-shawarma', name: 'Chicken Shawarma', restaurant: 'City Food Corner', price: 179, rating: 4.3, tag: 'Travel friendly', image: foodImages.shawarma, veg: false, description: 'Juicy spiced chicken, wrapped for the road' },
   { id: 'samosa-box', name: 'Masala Samosa Box · 4 pcs', restaurant: 'Spice Express', price: 99, rating: 4.4, tag: 'Snack time', image: foodImages.parotta, veg: true, description: 'Crisp, golden samosas with a tangy dip' },
-  { id: 'dessert-box', name: 'Gulab Jamun Dessert Box', restaurant: 'Biryani House', price: 119, rating: 4.6, tag: 'Sweet finish', image: foodImages.dessert, veg: true, description: 'A little something sweet for the whole gang' },
+  { id: 'dessert-box', name: 'Gulab Jamun Dessert Box', restaurant: 'BVK Hotel', price: 119, rating: 4.6, tag: 'Sweet finish', image: foodImages.dessert, veg: true, description: 'A little something sweet for the whole gang' },
 ]
 
 const futureFeatures = [
@@ -227,6 +227,7 @@ function ComingSoon() {
 
 function MenuScreen({ cart, onChangeQty, onJoin, onHome, initialQuery }) {
   const safeQuery = typeof initialQuery === 'string' ? initialQuery : ''
+  const [selectedRestaurant, setSelectedRestaurant] = useState(() => safeQuery ? 'All restaurants' : '')
   const [filter, setFilter] = useState(() => ({ Biryani: 'Biryani', 'Rice & Meals': 'Meals', Rolls: 'Rolls' }[safeQuery] || 'All items'))
   const [search, setSearch] = useState(() => {
     if (['Biryani', 'Rice & Meals', 'Rolls'].includes(safeQuery)) return ''
@@ -235,6 +236,10 @@ function MenuScreen({ cart, onChangeQty, onJoin, onHome, initialQuery }) {
     return safeQuery
   })
   const categories = ['All items', 'Biryani', 'Meals', 'Rolls', 'Travel friendly']
+  const restaurants = [...new Set(menuItems.map((item) => item.restaurant))].map((restaurant) => ({
+    name: restaurant,
+    items: menuItems.filter((item) => item.restaurant === restaurant),
+  }))
   const filtered = menuItems.filter((item) => {
     const matchesSearch = `${item.name} ${item.restaurant}`.toLowerCase().includes(search.toLowerCase())
     const matchesCategory = filter === 'All items'
@@ -244,9 +249,12 @@ function MenuScreen({ cart, onChangeQty, onJoin, onHome, initialQuery }) {
       || (filter === 'Travel friendly' && item.tag === 'Travel friendly')
     return matchesSearch && matchesCategory
   })
-  const restaurantGroups = [...new Set(filtered.map((item) => item.restaurant))].map((restaurant) => ({
+  const restaurantItems = selectedRestaurant === 'All restaurants'
+    ? filtered
+    : filtered.filter((item) => item.restaurant === selectedRestaurant)
+  const restaurantGroups = [...new Set(restaurantItems.map((item) => item.restaurant))].map((restaurant) => ({
     restaurant,
-    items: filtered.filter((item) => item.restaurant === restaurant),
+    items: restaurantItems.filter((item) => item.restaurant === restaurant),
   }))
   const itemCount = Object.values(cart).reduce((sum, qty) => sum + qty, 0)
   const subtotal = menuItems.reduce((sum, item) => sum + item.price * (cart[item.id] || 0), 0)
@@ -258,13 +266,24 @@ function MenuScreen({ cart, onChangeQty, onJoin, onHome, initialQuery }) {
     </section>
     <div className="menu-notice"><span className="notice-icon"><Info size={17} /></span><div><b>A little note about the journey</b><p>It's a longer trip from the city, so your food may arrive warm or at room temperature. We've picked travel-friendly favourites for the ride.</p></div><span className="travel-tag">GOOD FOR TRAVEL <ArrowDown size={12} /></span></div>
     <section className="menu-content">
-      <div className="menu-heading"><div><span className="section-kicker">PICK YOUR HAPPY</span><h2>Tonight's menu</h2><p>From campus-loved kitchens across the city</p></div><div className="menu-search"><Search size={16} /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Find a dish" /></div></div>
-      <div className="filter-row">{categories.map((category) => <button onClick={() => setFilter(category)} className={`filter-chip ${filter === category ? 'selected' : ''}`} key={category}>{category}</button>)}</div>
-      <div className="restaurant-menu-list">{restaurantGroups.map(({ restaurant, items }) => <section className="restaurant-menu-group" key={restaurant}>
-        <div className="restaurant-menu-heading"><div><span className="section-kicker">TONIGHT'S RESTAURANT</span><h3>{restaurant}</h3></div><span>{items.length} {items.length === 1 ? 'dish' : 'dishes'}</span></div>
-        <div className="food-grid">{items.map((item) => <FoodCard key={item.id} item={item} quantity={cart[item.id] || 0} onChange={(qty) => onChangeQty(item.id, qty)} />)}</div>
-      </section>)}</div>
-      {!filtered.length && <div className="empty-search"><Search size={24} /><b>No dishes found</b><span>Try another dish or category.</span></div>}
+      {!selectedRestaurant ? <>
+        <div className="menu-heading"><div><span className="section-kicker">NEAR YOUR CAMPUS</span><h2>Choose a restaurant</h2><p>Select a place to see its available Campus Pool dishes.</p></div></div>
+        <div className="restaurant-catalog-grid">{restaurants.map(({ name, items }) => <button className="restaurant-catalog-card" key={name} onClick={() => setSelectedRestaurant(name)}>
+          <img src={items[0].image} alt="" />
+          <span className="restaurant-catalog-info"><b>{name}</b><small>{items.length} {items.length === 1 ? 'dish' : 'dishes'} in demo menu</small></span>
+          <ChevronRight size={18} />
+        </button>)}</div>
+        <p className="restaurant-demo-note"><Info size={13} /> Restaurant availability and dishes shown here are demo listings.</p>
+      </> : <>
+        <button className="restaurant-back-link" onClick={() => setSelectedRestaurant('')}><ArrowLeft size={15} /> All restaurants</button>
+        <div className="menu-heading"><div><span className="section-kicker">{selectedRestaurant === 'All restaurants' ? 'PICK YOUR HAPPY' : 'RESTAURANT MENU'}</span><h2>{selectedRestaurant === 'All restaurants' ? "Tonight's menu" : selectedRestaurant}</h2><p>{selectedRestaurant === 'All restaurants' ? 'From campus-loved kitchens across the city' : 'Choose dishes from this restaurant for your Campus Pool order.'}</p></div><div className="menu-search"><Search size={16} /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Find a dish" /></div></div>
+        <div className="filter-row">{categories.map((category) => <button onClick={() => setFilter(category)} className={`filter-chip ${filter === category ? 'selected' : ''}`} key={category}>{category}</button>)}</div>
+        <div className="restaurant-menu-list">{restaurantGroups.map(({ restaurant, items }) => <section className="restaurant-menu-group" key={restaurant}>
+          <div className="restaurant-menu-heading"><div><span className="section-kicker">AVAILABLE DISHES</span><h3>{restaurant}</h3></div><span>{items.length} {items.length === 1 ? 'dish' : 'dishes'}</span></div>
+          <div className="food-grid">{items.map((item) => <FoodCard key={item.id} item={item} quantity={cart[item.id] || 0} onChange={(qty) => onChangeQty(item.id, qty)} />)}</div>
+        </section>)}</div>
+        {!restaurantItems.length && <div className="empty-search"><Search size={24} /><b>No dishes found</b><span>Try another dish or category.</span></div>}
+      </>}
     </section>
     {itemCount > 0 && <div className="cart-bar"><div className="cart-summary"><span className="cart-bag"><ShoppingBag size={18} /></span><div><b>{itemCount} {itemCount === 1 ? 'item' : 'items'} <span>·</span> {money(subtotal)}</b><small>Food total · delivery fee shared later</small></div></div><button className="button button-orange" onClick={onJoin}>Review & join <ArrowRight size={17} /></button></div>}
   </main>
@@ -367,16 +386,17 @@ function ActivatedScreen({ cart, queueCount, secondsLeft, onConfirm, onCancel, o
 
 function TrackingScreen({ order, trackingStep, onOpenDemo, onPickup }) {
   const stage = trackingStages[trackingStep]
+  const restaurants = [...new Set(order.items.map((item) => item.restaurant))]
   return <main className="page tracking-page">
     <div className="tracking-header"><div><span className="section-kicker">ORDER #{order.id}</span><h1>Good things are on the way.</h1><p>Your food is making its way from the city to campus.</p></div><span className="tracking-status"><i /> {stage}</span></div>
     <div className="tracking-layout"><section className="tracking-card">
-      <div className="tracking-route"><div className="route-point city"><span>🏙️</span></div><div className="route-path"><div className="route-progress" style={{ height: `${Math.max(8, trackingStep / (trackingStages.length - 1) * 100)}%` }} /><span className="route-vehicle" style={{ top: `${Math.max(4, trackingStep / (trackingStages.length - 1) * 100)}%` }}><Truck size={17} /></span></div><div className={`route-point campus ${trackingStep === 6 ? 'route-arrived' : ''}`}><span>🎓</span></div><div className="route-labels"><div><b>City restaurants</b><small>Orders from 3 kitchens</small></div><div><b>Hostel Gate</b><small>Campus collection point</small></div></div></div>
+      <div className="tracking-route"><div className="route-point city"><span>🏙️</span></div><div className="route-path"><div className="route-progress" style={{ height: `${Math.max(8, trackingStep / (trackingStages.length - 1) * 100)}%` }} /><span className="route-vehicle" style={{ top: `${Math.max(4, trackingStep / (trackingStages.length - 1) * 100)}%` }}><Truck size={17} /></span></div><div className={`route-point campus ${trackingStep === 6 ? 'route-arrived' : ''}`}><span>🎓</span></div><div className="route-labels"><div><b>City restaurants</b><small>Orders from {restaurants.length} {restaurants.length === 1 ? 'restaurant' : 'restaurants'}</small></div><div><b>Hostel Gate</b><small>Campus collection point</small></div></div></div>
       <div className="eta-banner"><span className="eta-icon"><Clock3 size={17} /></span><div><small>ESTIMATED ARRIVAL WINDOW</small><b>Tonight, 7:40 – 8:00 PM</b></div><span className="eta-slot">NIGHT SLOT</span></div>
       <div className="timeline"><span className="section-kicker">YOUR ORDER'S JOURNEY</span>{trackingStages.map((label, index) => <div key={label} className={`timeline-item ${index < trackingStep ? 'is-done' : ''} ${index === trackingStep ? 'is-current' : ''}`}><div className="timeline-icon">{index < trackingStep ? <Check size={13} /> : <span>{index + 1}</span>}</div><div className="timeline-copy"><b>{label}</b>{index === trackingStep && <small>{index === 6 ? 'Head to the Hostel Gate to collect your meal.' : 'We’ll keep you posted as things move along.'}</small>}</div>{index === trackingStep && <span className="timeline-now">NOW</span>}</div>)}</div>
       {trackingStep === 6 && <button className="button button-orange button-full pickup-cta" onClick={onPickup}>Collect your order <ArrowRight size={16} /></button>}
       <div className="tracking-disclaimer"><Info size={14} /> This is a simulated status update, not live GPS tracking.</div>
     </section><aside className="tracking-aside">
-      <div className="order-details-card"><div className="card-title"><div><span className="section-kicker">ORDER DETAILS</span><h3>All the good stuff</h3></div><PackageCheck size={20} /></div><div className="detail-row"><span>Order number</span><b>#{order.id}</b></div><div className="detail-row"><span>Delivery slot</span><b>Night · 7:00–8:00 PM</b></div><div className="detail-row"><span>Pickup location</span><b><MapPin size={14} /> Hostel Gate</b></div><div className="detail-row"><span>Restaurants</span><b>Biryani House + 2</b></div><div className="detail-row"><span>Paid (demo)</span><b className="paid-label">{money(order.total)}</b></div></div>
+      <div className="order-details-card"><div className="card-title"><div><span className="section-kicker">ORDER DETAILS</span><h3>All the good stuff</h3></div><PackageCheck size={20} /></div><div className="detail-row"><span>Order number</span><b>#{order.id}</b></div><div className="detail-row"><span>Delivery slot</span><b>Night · 7:00–8:00 PM</b></div><div className="detail-row"><span>Pickup location</span><b><MapPin size={14} /> Hostel Gate</b></div><div className="detail-row"><span>Restaurants</span><b>{restaurants.join(', ')}</b></div><div className="detail-row"><span>Paid (demo)</span><b className="paid-label">{money(order.total)}</b></div></div>
       <div className="tracking-food-card"><span className="section-kicker">IN YOUR POOL</span>{order.items.map((item) => <div className="tracking-food-item" key={item.id}><img src={item.image} alt="" /><div><b>{item.name}</b><small>Qty {item.qty} · {item.restaurant}</small></div></div>)}</div>
       <button className="demo-next-card" onClick={onOpenDemo}><span className="next-card-icon"><Zap size={18} /></span><span><b>Present the next step</b><small>Advance the simulated order journey</small></span><ArrowRight size={16} /></button>
     </aside></div>
