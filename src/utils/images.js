@@ -46,7 +46,7 @@ export const fallbackImages = {
   'masala-samosa': 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85',
   'chicken-65': 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=900&q=85',
   'gulab-jamun': 'https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=900&q=85',
-  'mysore-pak': 'https://images.unsplash.com/photo-1589119908993-c6837fa448a6?auto=format&fit=crop&w=900&q=85',
+  'mysore-pak': 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=85',
 
   // Instamart products (within 25 km)
   'instamart-noodles': 'https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=900&q=85',
